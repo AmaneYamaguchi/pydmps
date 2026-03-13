@@ -127,6 +127,7 @@ class DMPs(object):
 
         if plot is True:
             # plot the basis function activations
+            import matplotlib
             import matplotlib.pyplot as plt
 
             plt.figure()
@@ -148,7 +149,14 @@ class DMPs(object):
                 plt.legend()
             plt.title("DMP forcing function")
             plt.tight_layout()
-            plt.show()
+            if matplotlib.get_backend().lower() == "agg":
+                import os
+                os.makedirs("results", exist_ok=True)
+                path = "results/dmp_forcing_function.png"
+                plt.savefig(path)
+                print(f"Saved: {path}")
+            else:
+                plt.show()
 
         self.reset_state()
         return y_des

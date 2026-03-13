@@ -119,6 +119,15 @@ class DMPs_discrete(DMPs):
 # Test code
 # ==============================
 if __name__ == "__main__":
+    import argparse
+    import matplotlib
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--save", action="store_true", help="Save plot to file instead of displaying")
+    args = parser.parse_args()
+    if args.save:
+        matplotlib.use("Agg")
+
     import matplotlib.pyplot as plt
 
     # test normal run
@@ -174,4 +183,13 @@ if __name__ == "__main__":
     plt.legend(["%i BFs" % i for i in n_bfs], loc="lower right")
 
     plt.tight_layout()
-    plt.show()
+    if args.save:
+        import os
+        os.makedirs("results", exist_ok=True)
+        for fig_num in plt.get_fignums():
+            path = f"results/dmp_discrete_fig{fig_num}.png"
+            plt.figure(fig_num)
+            plt.savefig(path)
+            print(f"Saved: {path}")
+    else:
+        plt.show()
