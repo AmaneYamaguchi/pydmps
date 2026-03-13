@@ -15,14 +15,24 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import argparse
+import matplotlib
 import numpy as np
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--save", action="store_true", help="Save plot to file instead of displaying")
+args = parser.parse_args()
+if args.save:
+    matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import seaborn
+from pathlib import Path
 
 import pydmps
 import pydmps.dmp_discrete
 
-y_des = np.load("2.npz")["arr_0"].T
+y_des = np.load(Path(__file__).parent / "2.npz")["arr_0"].T
 y_des -= y_des[:, 0][:, None]
 
 # test normal run
@@ -52,4 +62,11 @@ plt.axis("equal")
 plt.xlim([-2, 2])
 plt.ylim([-2, 2])
 plt.legend(["original path", "moving target"])
-plt.show()
+if args.save:
+    import os
+    os.makedirs("results", exist_ok=True)
+    path = "results/moving_target_draw_number_2.png"
+    plt.savefig(path)
+    print(f"Saved: {path}")
+else:
+    plt.show()

@@ -15,7 +15,16 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import argparse
+import matplotlib
 import numpy as np
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--save", action="store_true", help="Save plot to file instead of displaying")
+args = parser.parse_args()
+if args.save:
+    matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 
 import pydmps.dmp_discrete
@@ -90,4 +99,11 @@ for goal in goals:
 plt.axis("equal")
 plt.xlim([-1.1, 1.1])
 plt.ylim([-1.1, 1.1])
-plt.show()
+if args.save:
+    import os
+    os.makedirs("results", exist_ok=True)
+    path = "results/avoid_obstacles.png"
+    plt.savefig(path)
+    print(f"Saved: {path}")
+else:
+    plt.show()

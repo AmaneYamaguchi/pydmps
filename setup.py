@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-import imp
 import io
 import sys
 import os

@@ -1,0 +1,26 @@
+[workspace]
+authors = ["AmaneYamaguchi <yamabach@icloud.com>"]
+channels = ["conda-forge"]
+name = "pydmps"
+platforms = ["linux-64"]
+version = "0.2.0"
+
+[tasks]
+example-draw = { cmd = "python examples/draw_number_2.py", description = "Run draw number 2 example (interactive display)" }
+example-draw-save = { cmd = "python examples/draw_number_2.py --save", description = "Run draw number 2 example (save to PNG)" }
+example-obstacles = { cmd = "python examples/avoid_obstacles.py", description = "Run avoid obstacles example (interactive display)" }
+example-obstacles-save = { cmd = "python examples/avoid_obstacles.py --save", description = "Run avoid obstacles example (save to PNG)" }
+example-moving = { cmd = "python examples/moving_target_draw_number_2.py", description = "Run moving target example (interactive display)" }
+example-moving-save = { cmd = "python examples/moving_target_draw_number_2.py --save", description = "Run moving target example (save to PNG)" }
+example-temporal = { cmd = "python examples/draw_number_2_temporal_scaling.py", description = "Run temporal scaling example (interactive display)" }
+example-temporal-save = { cmd = "python examples/draw_number_2_temporal_scaling.py --save", description = "Run temporal scaling example (save to PNG)" }
+
+[dependencies]
+python = ">=3.9"
+numpy = ">=1.24"
+scipy = ">=1.10"
+matplotlib = ">=3.7"
+seaborn = ">=0.12"
+
+[pypi-dependencies]
+pydmps = { path = ".", editable = true }

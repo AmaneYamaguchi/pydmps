@@ -98,6 +98,14 @@ class CanonicalSystem:
 # Test code
 # ==============================
 if __name__ == "__main__":
+    import argparse
+    import matplotlib
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--save", action="store_true", help="Save plot to file instead of displaying")
+    args = parser.parse_args()
+    if args.save:
+        matplotlib.use("Agg")
 
     cs = CanonicalSystem(dt=0.001, pattern="discrete")
     # test normal rollout
@@ -137,8 +145,6 @@ if __name__ == "__main__":
     # test normal rollout
     x_track1 = cs.rollout()
 
-    import matplotlib.pyplot as plt
-
     fig, ax1 = plt.subplots(figsize=(6, 3))
     ax1.plot(x_track1, lw=2)
     plt.grid()
@@ -146,4 +152,13 @@ if __name__ == "__main__":
     plt.xlabel("time (s)")
     plt.ylabel("x")
     plt.title("Canonical system - rhythmic")
-    plt.show()
+    if args.save:
+        import os
+        os.makedirs("results", exist_ok=True)
+        for fig_num in plt.get_fignums():
+            path = f"results/cs_fig{fig_num}.png"
+            plt.figure(fig_num)
+            plt.savefig(path)
+            print(f"Saved: {path}")
+    else:
+        plt.show()

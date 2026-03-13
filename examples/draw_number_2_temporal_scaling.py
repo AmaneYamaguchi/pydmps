@@ -15,13 +15,23 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import argparse
+import matplotlib
 import numpy as np
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--save", action="store_true", help="Save plot to file instead of displaying")
+args = parser.parse_args()
+if args.save:
+    matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 import pydmps
 import pydmps.dmp_discrete
 
-y_des = np.load("2.npz")["arr_0"].T
+y_des = np.load(Path(__file__).parent / "2.npz")["arr_0"].T
 y_des -= y_des[:, 0][:, None]
 
 # test normal run
@@ -58,4 +68,13 @@ plt.subplot(3, 1, 3)
 plt.plot(y_track_fast)
 plt.ylabel('Fast')
 
-plt.show()
+if args.save:
+    import os
+    os.makedirs("results", exist_ok=True)
+    for fig_num in plt.get_fignums():
+        path = f"results/draw_number_2_temporal_scaling_fig{fig_num}.png"
+        plt.figure(fig_num)
+        plt.savefig(path)
+        print(f"Saved: {path}")
+else:
+    plt.show()

@@ -1,0 +1,38 @@
+name: Generate plots
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+jobs:
+  generate-plots:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: prefix-dev/setup-pixi@v0.8.3
+        with:
+          pixi-version: latest
+
+      - name: Generate plots
+        run: |
+          pixi run example-draw-save
+          pixi run example-obstacles-save
+          pixi run example-moving-save
+          pixi run example-temporal-save
+
+      - name: Push to results branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: results
+          publish_dir: ./results
+          user_name: github-actions[bot]
+          user_email: github-actions[bot]@users.noreply.github.com
+          commit_message: "Update plots [${{ github.sha }}]"
+          force_orphan: false
